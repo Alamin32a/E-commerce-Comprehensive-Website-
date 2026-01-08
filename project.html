@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>White Lightning Distillery - Premium Craft Spirits</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        .gradient-gold { background: linear-gradient(135deg, #D4AF37 0%, #F7E8A4 50%, #D4AF37 100%); }
+        .gradient-dark { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+        .shadow-hover { transition: all 0.3s ease; }
+        .shadow-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .star-rating { color: #FFD700; }
+        .hero-overlay { background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease forwards; }
+        
+        .swiper-pagination-bullet-active { background: #D4AF37 !important; }
+        .product-card { transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .product-card:hover { transform: translateY(-12px) scale(1.02); }
+        
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text h2 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3">
+                <img src="https://whitelightningdistillery.com/wp-content/uploads/2019/11/wl-logo-1024x1006.png" alt="White Lightning Distillery" class="h-12 w-auto">
+            </a>
+            <ul class="hidden md:flex space-x-8">
+                <li><a href="#home" class="hover:text-yellow-400 transition-colors font-medium">Home</a></li>
+                <li><a href="#about" class="hover:text-yellow-400 transition-colors font-medium">About Us</a></li>
+                <li><a href="#products" class="hover:text-yellow-400 transition-colors font-medium">Our Products</a></li>
+                <li><a href="#shop" class="hover:text-yellow-400 transition-colors font-medium">Shop</a></li>
+                <li><a href="#reviews" class="hover:text-yellow-400 transition-colors font-medium">Reviews</a></li>
+                <li><a href="#locations" class="hover:text-yellow-400 transition-colors font-medium">Locations</a></li>
+                <li><a href="#contact" class="hover:text-yellow-400 transition-colors font-medium">Contact</a></li>
+            </ul>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2 bg-gray-800 px-4 py-2 rounded-full">
+                    <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005.22 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                    </svg>
+                    <span class="text-sm font-medium">$0.00</span>
+                </div>
+                <button class="p-2 hover:bg-gray-800 rounded-full transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6.5A2 2 0 005.9 21h14.2a2 2 0 001.9-2.5l-1.5-6.5m0 0L19 7m-8 0v10M12 7v10"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0">
+            <img src="https://whitelightningdistillery.com/wp-content/uploads/2019/11/bg-glass1.jpg" alt="Hero Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto animate-fadeInUp">
+            <img src="https://whitelightningdistillery.com/wp-content/uploads/2019/11/wl-logo-1024x1006.png" alt="Logo" class="mx-auto h-32 w-auto mb-8 opacity-90">
+            <div class="space-y-6">
+                <h1 class="text-6xl md:text-7xl font-bold text-white leading-tight">
+                    WHITE LIGHTNING
+                    <span class="block text-4xl md:text-5xl text-yellow-400 mt-2">DISTILLERY</span>
+                </h1>
+                <h2 class="text-xl md:text-2xl font-light text-gray-200 uppercase tracking-wider">A small craft distillery in Barrhead County area</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 mx-auto mb-8"></div>
+                <div class="flex justify-center items-center space-x-1 text-2xl">
+                    <span class="star-rating">★★★★★</span>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/100 to-transparent"></div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-24 bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Featured Products</h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">Discover our premium small-batch spirits crafted with locally sourced ingredients</p>
+            </div>
+            
+            <!-- Swiper -->
+            <div class="swiper featured-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="max-w-sm mx-auto">
+                            <div class="product-card bg-white/10 glass-effect backdrop-blur-xl rounded-3xl p-8 shadow-2xl shadow-black/30 shadow-hover group">
+                                <div class="relative">
+                                    <img src="https://whitelightningdistillery.com/wp-content/uploads/White-Lightning-Distillery-Wildman-Whiskey-Limited-Release-600x600.jpg" alt="Wild Man Whisky" class="w-full h-80 object-contain mx-auto group-hover:scale-110 transition-transform duration-500">
+                                    <div class="absolute top-4 right-4 bg-red-500/90 text-white px-3 py-1 rounded-full text-xs font-bold">🔒 21+</div>
+                                    <div class="absolute bottom-4 right-4 bg-white/20 backdrop-blur-sm p-2 rounded-xl">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="mt-8 text-center">
+                                    <h3 class="text-2xl font-bold text-white mb-3">Wild Man Whisky</h3>
+                                    <div class="flex justify-center mb-4">
+                                        <span class="star-rating text-xl">★★★★★</span>
+                                    </div>
+                                    <div class="text-3xl font-bold text-yellow-400 mb-6">$75.00</div>
+                                    <button class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-4 px-8 rounded-2xl hover:from-yellow-300 hover:to-orange-400 transform hover:scale-105 transition-all duration-300 shadow-xl shadow-yellow-400/25">Quick View</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="max-w-sm mx-auto">
+                            <div class="product-card bg-white/10 glass-effect backdrop-blur-xl rounded-3xl p-8 shadow-2xl shadow-black/30 shadow-hover group">
+                                <div class="relative">
+                                    <img src="https://whitelightningdistillery.com/wp-content/uploads/mango-vodka-picture-1-300x300.jpg" alt="Mango Vodka" class="w-full h-80 object-contain mx-auto group-hover:scale-110 transition-transform duration-500">
+                                    <div class="absolute top-4 right-4 bg-red-500/90 text-white px-3 py-1 rounded-full text-xs font-bold">🔒 21+</div>
+                                </div>
+                                <div class="mt-8 text-center">
+                                    <h3 class="text-2xl font-bold text-white mb-3">Mango Vodka</h3>
+                                    <div class="flex justify-center mb-4">
+                                        <span class="star-rating text-xl">★★★★★</span>
+                                    </div>
+                                    <div class="text-3xl font-bold text-yellow-400 mb-6">$45.00</div>
+                                    <button class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-4 px-8 rounded-2xl hover:from-yellow-300 hover:to-orange-400 transform hover:scale-105 transition-all duration-300 shadow-xl shadow-yellow-400/25">Quick View</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="max-w-sm mx-auto">
+                            <div class="product-card bg-white/10 glass-effect backdrop-blur-xl rounded-3xl p-8 shadow-2xl shadow-black/30 shadow-hover group">
+                                <div class="relative">
+                                    <img src="https://whitelightningdistillery.com/wp-content/uploads/White-Lightning-Distillery-Berry-Blend-Vodka-600x600.jpg" alt="Berry Blend Vodka" class="w-full h-80 object-contain mx-auto group-hover:scale-110 transition-transform duration-500">
+                                    <div class="absolute top-4 right-4 bg-red-500/90 text-white px-3 py-1 rounded-full text-xs font-bold">🔒 21+</div>
+                                </div>
+                                <div class="mt-8 text-center">
+                                    <h3 class="text-2xl font-bold text-white mb-3">Berry Blend Vodka</h3>
+                                    <div class="flex justify-center mb-4">
+                                        <span class="star-rating text-xl">★★★★★</span>
+                                    </div>
+                                    <div class="text-3xl font-bold text-yellow-400 mb-6">$45.00</div>
+                                    <button class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-4 px-8 rounded-2xl hover:from-yellow-300 hover:to-orange-400 transform hover:scale-105 transition-all duration-300 shadow-xl shadow-yellow-400/25">Quick View</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-12"></div>
+                <div class="flex justify-center mt-8 space-x-2">
+                    <button class="featured-prev swiper-button-prev w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-all flex items-center justify-center text-2xl">‹</button>
+                    <button class="featured-next swiper-button-next w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-all flex items-center justify-center text-2xl">›</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-fadeInUp">
+                    <h3 class="text-2xl font-bold text-yellow-400 uppercase tracking-wider">Craft Distillery in Barrhead Alberta</h3>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">ABOUT US</h2>
+                    <p class="text-xl text-gray-300 leading-relaxed">White Lightning Distillery is a craft distillery in Barrhead Alberta, specializing in small-batch spirits made from locally sourced liquor. We take pride in crafting premium vodka and gin, delivering smooth, authentic flavors. As a premium Alberta distillery, our passion for quality ensures every bottle reflects the rich taste of our region. Experience the finest small-batch spirits in Alberta, made with dedication and locally sourced ingredients.</p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-4 px-10 rounded-2xl hover:from-yellow-300 hover:to-orange-400 transform hover:scale-105 transition-all duration-300 shadow-xl shadow-yellow-400/25">Learn More About Us</a>
+                </div>
+                <div class="relative animate-fadeInUp animation-delay-500">
+                    <img src="https://whitelightningdistillery.com/wp-content/uploads/2019/12/wlightning-1024x768.jpg" alt="Distillery" class="w-full h-96 object-cover rounded-3xl shadow-2xl shadow-black/40">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations -->
+    <section id="locations" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-orange-900/20 to-gray-900"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">EXPLORE OUR LOCATIONS</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Discover Alberta's finest craft spirits and experience the local flavors that make our region special</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group bg-white/10 glass-effect backdrop-blur-xl rounded-3xl p-10 text-center shadow-2xl shadow-black/30 hover:shadow-gold/20 transition-all duration-500 shadow-hover">
+                    <div class="w-20 h-20 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-4L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">Retail Locations</h3>
+                    <p class="text-gray-300 mb-8">Find our premium spirits at select retail locations across Alberta where quality is guaranteed.</p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-3 px-8 rounded-xl hover:from-yellow-300 hover:to-orange-400 transform hover:scale-105 transition-all">Explore Now</a>
+                </div>
+                <div class="group bg-white/10 glass-effect backdrop-blur-xl rounded-3xl p-10 text-center shadow-2xl shadow-black/30 hover:shadow-gold/20 transition-all duration-500 shadow-hover">
+                    <div class="w-20 h-20 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">Bar & Restaurant</h3>
+                    <p class="text-gray-300 mb-8">Enjoy our craft spirits at premier bars and restaurants serving the best Alberta has to offer.</p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-3 px-8 rounded-xl hover:from-yellow-300 hover:to-orange-400 transform hover:scale-105 transition-all">Explore Now</a>
+                </div>
+                <div class="group bg-white/10 glass-effect backdrop-blur-xl rounded-3xl p-10 text-center shadow-2xl shadow-black/30 hover:shadow-gold/20 transition-all duration-500 shadow-hover">
+                    <div class="w-20 h-20 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16M14 7h3m0 0V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2m4 0h-4M7 19h3m0 0V9a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h3a2 2 0 002-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">Market Locations</h3>
+                    <p class="text-gray-300 mb-8">Visit us at local markets where we showcase our freshest small-batch spirits directly to you.</p>
+                    <a href="#" class="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold py-3 px-8 rounded-xl hover:from-yellow-300 hover:to-orange-400 transform hover:scale-105 transition-all">Explore Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="py-24 bg-gradient-to-b from-gray-800 to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">CUSTOMER REVIEWS</h2>
+                <p class="text-xl text-gray-300">Real feedback from our satisfied customers</p>
+            </div>
+            
+            <div class="swiper reviews-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="max-w-2xl mx-auto text-center p-12">
+                            <div class="bg-white/5 glass-effect backdrop-blur-xl rounded-3xl p-12 shadow-2xl shadow-black/30">
+                                <div class="flex justify-center mb-6">
+                                    <span class="star-rating text-3xl">★★★★★</span>
+                                </div>
+                                <p class="text-xl text-gray-200 italic mb-8 leading-relaxed">"The Wild Man Whisky is absolutely incredible! Best craft spirit I've ever tasted. Smooth, rich, and full of character."</p>
+                                <div class="text-2xl font-bold text-yellow-400 mb-2">Brendy S.</div>
+                                <div class="text-gray-400">Wild Man Whisky Lover</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="max-w-2xl mx-auto text-center p-12">
+                            <div class="bg-white/5 glass-effect backdrop-blur-xl rounded-3xl p-12 shadow-2xl shadow-black/30">
+                                <div class="flex justify-center mb-6">
+                                    <span class="star-rating text-3xl">★★★★★</span>
+                                </div>
+                                <p class="text-xl text-gray-200 italic mb-8 leading-relaxed">"Mango Vodka is my new favorite! Perfect balance of flavor and smoothness. White Lightning never disappoints."</p>
+                                <div class="text-2xl font-bold text-yellow-400 mb-2">Wade M.</div>
+                                <div class="text-gray-400">Mango Vodka Fan</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="max-w-2xl mx-auto text-center p-12">
+                            <div class="bg-white/5 glass-effect backdrop-blur-xl rounded-3xl p-12 shadow-2xl shadow-black/30">
+                                <div class="flex justify-center mb-6">
+                                    <span class="star-rating text-3xl">★★★★★</span>
+                                </div>
+                                <p class="text-xl text-gray-200 italic mb-8 leading-relaxed">"Berry Blend Vodka exceeded all expectations. Local craft at its finest. Highly recommend!"</p>
+                                <div class="text-2xl font-bold text-yellow-400 mb-2">Rhea Brady</div>
+                                <div class="text-gray-400">Craft Spirits Enthusiast</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination reviews-pagination mt-12"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 gradient-gold text-black">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">Ready To Experience The Best Of<br><span class="text-4xl md:text-5xl text-yellow-900">Alberta's Craft Distillery?</span></h2>
+                <p class="text-2xl mb-12 font-light">Join thousands who have discovered the exceptional taste of White Lightning Distillery</p>
+                <div class="space-x-6">
+                    <a href="#shop" class="inline-block bg-black text-white font-bold py-6 px-12 rounded-3xl text-xl hover:bg-gray-900 transform hover:scale-105 transition-all duration-300 shadow-2xl shadow-black/50">Visit Our Shop Now</a>
+                    <a href="#locations" class="inline-block border-4 border-black font-bold py-6 px-12 rounded-3xl text-xl hover:bg-black hover:text-white transform hover:scale-105 transition-all duration-300">Find Locations</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gradient-dark py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <img src="https://whitelightningdistillery.com/wp-content/uploads/2019/11/wl-logo-1024x1006.png" alt="Logo" class="h-16 w-auto mx-auto mb-8 opacity-80">
+                <div class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                    <p>© White Lightning Distillery 2025 – All rights reserved</p>
+                </div>
+                <a href="#" class="text-yellow-400 hover:text-yellow-300 font-medium underline">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Featured Products Swiper
+        new Swiper('.featured-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.featured-next',
+                prevEl: '.featured-prev',
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                },
+                1024: {
+                    slidesPerView: 3,
+                }
+            },
+            loop: true,
+            autoplay: {
+                delay: 5000,
+            },
+        });
+
+        // Reviews Swiper
+        new Swiper('.reviews-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: {
+                el: '.reviews-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 1.5,
+                },
+                1024: {
+                    slidesPerView: 2,
+                }
+            },
+            loop: true,
+            autoplay: {
+                delay: 6000,
+            },
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('bg-black/95', 'shadow-xl');
+            } else {
+                header.classList.remove('bg-black/95', 'shadow-xl');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fadeInUp').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+```
